@@ -1,0 +1,10 @@
+# Odoo 18
+
+1. Copia `haydato_ruc` a una carpeta del `addons_path` de Odoo.
+2. Configura la variable de entorno `HAYDATO_API_KEY` para el proceso de Odoo y reinicia el servicio.
+3. Actualiza la lista de aplicaciones e instala **Haydato RUC**.
+4. En un contacto editable y guardado, coloca un RUC peruano de 11 dígitos en la identificación fiscal. Abre la pestaña **Haydato** y pulsa **Consultar RUC**.
+
+El módulo guarda razón social, estado y condición en campos propios. El nombre y la identificación fiscal conservan sus valores. Para Odoo gestionado, el alojamiento debe admitir módulos personalizados y variables de entorno.
+
+En una base de prueba con el módulo instalado, se puede ejecutar `tests/odoo_install_probe.py` mediante `odoo-bin shell`. La prueba consulta el RUC público de SUNAT y revierte los cambios de la base de Odoo al terminar. La API de Haydato registra el consumo de la consulta.

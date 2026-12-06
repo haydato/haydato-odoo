@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_partner_form_haydato_ruc" model="ir.ui.view">
+        <field name="name">res.partner.form.haydato.ruc</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Haydato" name="haydato_ruc">
+                    <group>
+                        <p class="text-muted">Usa el RUC del campo de identificación fiscal del contacto.</p>
+                        <button name="action_haydato_lookup_ruc" type="object" string="Consultar RUC" class="btn-primary"/>
+                        <field name="haydato_razon_social"/>
+                        <field name="haydato_estado"/>
+                        <field name="haydato_condicion"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
