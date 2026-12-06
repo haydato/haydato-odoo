@@ -21,6 +21,7 @@ class HaydatoClientTest(unittest.TestCase):
         request = opener.return_value.open.call_args.args[0]
         self.assertEqual(request.full_url, "https://haydato.com/api/ruc/20000000000")
         self.assertEqual(request.get_header("X-api-key"), "mock-key")
+        self.assertTrue(request.get_header("User-agent").startswith("Haydato-Odoo/18.0"))
 
     @patch.object(client, "build_opener")
     def test_rejects_mismatched_ruc_and_http_errors(self, opener):

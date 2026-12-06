@@ -20,7 +20,11 @@ def lookup_ruc(ruc, api_key):
         raise HaydatoError("Configura HAYDATO_API_KEY en el servidor.")
     request = Request(
         "https://haydato.com/api/ruc/" + ruc,
-        headers={"x-api-key": api_key, "Accept": "application/json"},
+        headers={
+            "x-api-key": api_key,
+            "Accept": "application/json",
+            "User-Agent": "Haydato-Odoo/18.0 (+https://github.com/haydato/haydato-odoo)",
+        },
     )
     try:
         with build_opener(NoRedirect()).open(request, timeout=10) as response:
