@@ -15,7 +15,8 @@ class ResPartner(models.Model):
 
     def action_haydato_lookup_ruc(self):
         self.ensure_one()
-        self.check_access("write")
+        self.check_access_rights("write")
+        self.check_access_rule("write")
         try:
             data = lookup_ruc((self.vat or "").strip(), os.getenv("HAYDATO_API_KEY", "").strip())
         except HaydatoError as error:
