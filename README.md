@@ -26,3 +26,25 @@ Cada rama documenta su instalación y las pruebas nativas. La instalación y la 
 Abre los cambios contra la rama de la versión que modificas. Para portar una corrección, revisa y prueba el cambio en cada rama de destino. Este repositorio distribuye el conector de Haydato. Odoo Enterprise se obtiene con la licencia correspondiente.
 
 [Haydato](https://haydato.com) · [Documentación API](https://haydato.com/documentacion#endpoint-ruc) · [Organización en GitHub](https://github.com/haydato)
+
+## Guía para desarrolladores
+
+### Requisitos
+
+Odoo Enterprise 16, 17, 18, 19 o 20 con soporte para módulos personalizados y acceso a la configuración del servidor.
+
+### Flujo de consulta
+
+El módulo extiende res.partner. Comprueba el permiso de escritura y guarda la razón social, el estado y la condición en haydato_razon_social, haydato_estado y haydato_condicion. Conserva el nombre y la identificación fiscal originales.
+
+Todos los conectores consultan `GET https://haydato.com/api/ruc/{ruc}` desde el servidor. Mantén la clave fuera del repositorio y usa un RUC autorizado. Consulta los parámetros y la respuesta en la [referencia de RUC](https://haydato.com/documentacion#endpoint-ruc).
+
+### Diagnóstico
+
+Si no aparece la pestaña, revisa que el módulo esté instalado y que el ZIP corresponda a tu versión mayor. Si la consulta falla, revisa el RUC, la clave y la conexión HTTPS desde Odoo.
+
+### Verificación
+
+En una base temporal, instala web_enterprise y haydato_ruc con --test-tags=/haydato_ruc. El script tests/odoo_install_probe.py se ejecuta con odoo-bin shell para una consulta real y revierte el contacto de prueba.
+
+[Guía en Haydato](https://haydato.com/documentacion#odoo)
