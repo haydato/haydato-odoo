@@ -15,7 +15,7 @@ En una base de prueba con el módulo instalado, se puede ejecutar `tests/odoo_in
 
 ## Validación
 
-Adaptación comprobada contra el código oficial de esta serie y pruebas de cliente superadas. Está pendiente ejecutar la instalación y la consulta contra una instancia de Odoo Enterprise de esta versión.
+Instalación verificada en Odoo Enterprise 16.0 con el addon oficial `web_enterprise` y una base de datos de prueba. Las tres pruebas nativas pasaron. La consulta real a la API de Haydato devolvió el estado **ACTIVO** y la condición **HABIDO** para el RUC público de SUNAT (`20131312955`). Se verificó que el nombre del contacto conservó su valor y se revirtieron los cambios de prueba en Odoo.
 
 ## Pruebas nativas en Enterprise
 
