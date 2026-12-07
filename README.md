@@ -10,11 +10,11 @@ El módulo agrega una pestaña **Haydato** a los contactos. Consulta el RUC de l
 | --- | --- | --- |
 | 16 | [16.0](https://github.com/haydato/haydato-odoo/tree/16.0) | API de permisos y vista contrastadas con Odoo 16. Pruebas del cliente. |
 | 17 | [17.0](https://github.com/haydato/haydato-odoo/tree/17.0) | API de permisos y vista contrastadas con Odoo 17. Pruebas del cliente. |
-| 18 | [18.0](https://github.com/haydato/haydato-odoo/tree/18.0) | Instalación y consulta RUC real en Odoo 18 con PostgreSQL, sobre el núcleo público. |
+| 18 | [18.0](https://github.com/haydato/haydato-odoo/tree/18.0) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
 | 19 | [19.0](https://github.com/haydato/haydato-odoo/tree/19.0) | API de permisos y vista contrastadas con Odoo 19. Pruebas del cliente. |
 | 20 | [20.0](https://github.com/haydato/haydato-odoo/tree/20.0) | API de permisos y vista contrastadas con Odoo 20. Pruebas del cliente. |
 
-La validación en una instancia **Enterprise con licencia**, incluido el conjunto de módulos del cliente, está pendiente para las cinco ramas. Cada rama documenta su instalación y las comprobaciones realizadas. Consulta la [política oficial de soporte de Odoo](https://www.odoo.com/documentation/20.0/administration/supported_versions.html) para evaluar las series anteriores.
+Cada rama documenta su instalación y las pruebas nativas. La ejecución con los addons oficiales de Enterprise está verificada para 18.0. Las otras cuatro series quedan pendientes de ejecución en sus respectivos entornos Enterprise. Consulta la [política oficial de soporte de Odoo](https://www.odoo.com/documentation/20.0/administration/supported_versions.html) para evaluar las series anteriores.
 
 ## Instalación
 
