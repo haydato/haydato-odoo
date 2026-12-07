@@ -1,14 +1,28 @@
 <img src="assets/haydato-icon.svg" width="64" height="64" alt="Logo de Haydato">
 
-# Haydato RUC para Odoo 18
+# Haydato RUC para Odoo Enterprise
 
-Consulta el RUC del contacto desde la pestaña **Haydato** y guarda la razón social, el estado y la condición en campos separados de la ficha. El módulo está dirigido a instalaciones de Odoo 18 que admitan complementos personalizados.
+El módulo agrega una pestaña **Haydato** a los contactos. Consulta el RUC de la identificación fiscal, y guarda razón social, estado y condición en campos propios del contacto. La clave de API permanece en el servidor y la consulta exige permiso de escritura sobre el contacto.
 
-1. Copia `haydato_ruc` a una carpeta del `addons_path` de Odoo.
-2. Configura la variable de entorno `HAYDATO_API_KEY` para el proceso de Odoo y reinicia el servicio.
-3. Actualiza la lista de aplicaciones e instala **Haydato RUC**.
-4. En un contacto editable y guardado, coloca un RUC peruano de 11 dígitos en la identificación fiscal. Abre la pestaña **Haydato** y pulsa **Consultar RUC**.
+## Versiones
 
-El módulo guarda razón social, estado y condición en campos propios. El nombre y la identificación fiscal conservan sus valores. Para Odoo gestionado, el alojamiento debe admitir módulos personalizados y variables de entorno.
+| Odoo Enterprise | Rama | Validación disponible |
+| --- | --- | --- |
+| 16 | [16.0](https://github.com/haydato/haydato-odoo/tree/16.0) | API de permisos y vista contrastadas con Odoo 16. Pruebas del cliente. |
+| 17 | [17.0](https://github.com/haydato/haydato-odoo/tree/17.0) | API de permisos y vista contrastadas con Odoo 17. Pruebas del cliente. |
+| 18 | [18.0](https://github.com/haydato/haydato-odoo/tree/18.0) | Instalación y consulta RUC real en Odoo 18 con PostgreSQL, sobre el núcleo público. |
+| 19 | [19.0](https://github.com/haydato/haydato-odoo/tree/19.0) | API de permisos y vista contrastadas con Odoo 19. Pruebas del cliente. |
+| 20 | [20.0](https://github.com/haydato/haydato-odoo/tree/20.0) | API de permisos y vista contrastadas con Odoo 20. Pruebas del cliente. |
 
-En una base de prueba con el módulo instalado, se puede ejecutar `tests/odoo_install_probe.py` mediante `odoo-bin shell`. La prueba consulta el RUC público de SUNAT y revierte los cambios de la base de Odoo al terminar. La API de Haydato registra el consumo de la consulta.
+La validación en una instancia **Enterprise con licencia**, incluido el conjunto de módulos del cliente, está pendiente para las cinco ramas. Cada rama documenta su instalación y las comprobaciones realizadas. Consulta la [política oficial de soporte de Odoo](https://www.odoo.com/documentation/20.0/administration/supported_versions.html) para evaluar las series anteriores.
+
+## Instalación
+
+1. Selecciona la rama de la misma versión mayor que tu instancia. Si usas Odoo 18, también está disponible el [ZIP probado](https://github.com/haydato/haydato-odoo/releases/tag/v18.0.0.1.1).
+2. Copia la carpeta `haydato_ruc` a una ruta incluida en `addons_path`. En Odoo.sh, incorpora la carpeta al repositorio de módulos personalizados y usa primero un entorno de pruebas.
+3. Configura `HAYDATO_API_KEY` en el proceso de Odoo. Actualiza la lista de aplicaciones e instala **Haydato RUC**.
+4. Abre un contacto editable con un RUC autorizado y pulsa **Consultar RUC** en la pestaña **Haydato**.
+
+Abre los cambios contra la rama de la versión que modificas. Para portar una corrección, revisa y prueba el cambio en cada rama de destino. Este repositorio distribuye el conector de Haydato. Odoo Enterprise se obtiene con la licencia correspondiente.
+
+[Haydato](https://haydato.com) · [Documentación API](https://haydato.com/documentacion#endpoint-ruc) · [Organización en GitHub](https://github.com/haydato)
