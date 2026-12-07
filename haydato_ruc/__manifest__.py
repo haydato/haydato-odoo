@@ -1,6 +1,6 @@
 {
     "name": "Haydato RUC",
-    "version": "18.0.0.1.1",
+    "version": "17.0.0.1.0",
     "summary": "Consulta datos fiscales de RUC desde Contactos",
     "author": "Haydato",
     "license": "LGPL-3",
