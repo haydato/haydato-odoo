@@ -15,4 +15,15 @@ En una base de prueba con el módulo instalado, se puede ejecutar `tests/odoo_in
 
 ## Validación
 
-Instalación y consulta del RUC público de SUNAT probadas sobre el núcleo oficial de Odoo 18 con PostgreSQL. La prueba específica en una instancia Enterprise con licencia está pendiente.
+Instalación del módulo junto con web_enterprise oficial y consulta real al RUC público de SUNAT verificadas en Odoo 18 con PostgreSQL. Las tres pruebas nativas pasaron en esa misma base.
+
+## Pruebas nativas en Enterprise
+
+En una base desechable de la misma serie, configura `addons_path` con los addons oficiales de Odoo, el repositorio Enterprise autorizado y este módulo. Ejecuta las pruebas con el servidor HTTP limitado a localhost.
+
+```sh
+odoo-bin -d haydato_qa -i web_enterprise,haydato_ruc --test-tags=/haydato_ruc \
+  --without-demo=all --http-interface=127.0.0.1 --stop-after-init
+```
+
+Las pruebas verifican que la consulta actualiza únicamente los campos fiscales de Haydato, que un fallo del proveedor conserva el resultado anterior y que un usuario sin permiso de escritura no llama a la API. Usan respuestas simuladas. Para una consulta real, ejecuta también `tests/odoo_install_probe.py` en esa base.
