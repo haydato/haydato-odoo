@@ -1,8 +1,8 @@
 <img src="assets/haydato-icon.svg" width="64" height="64" alt="Logo de Haydato">
 
-# Haydato RUC para Odoo 18
+# Haydato RUC para Odoo 18.0 Enterprise
 
-Consulta el RUC del contacto desde la pestaña **Haydato** y guarda la razón social, el estado y la condición en campos separados de la ficha. El módulo está dirigido a instalaciones de Odoo 18 que admitan complementos personalizados.
+Consulta el RUC del contacto desde la pestaña **Haydato** y guarda la razón social, el estado y la condición en campos separados de la ficha. El módulo está dirigido a instalaciones de Odoo Enterprise 18.0 que admitan complementos personalizados.
 
 1. Copia `haydato_ruc` a una carpeta del `addons_path` de Odoo.
 2. Configura la variable de entorno `HAYDATO_API_KEY` para el proceso de Odoo y reinicia el servicio.
@@ -12,3 +12,7 @@ Consulta el RUC del contacto desde la pestaña **Haydato** y guarda la razón so
 El módulo guarda razón social, estado y condición en campos propios. El nombre y la identificación fiscal conservan sus valores. Para Odoo gestionado, el alojamiento debe admitir módulos personalizados y variables de entorno.
 
 En una base de prueba con el módulo instalado, se puede ejecutar `tests/odoo_install_probe.py` mediante `odoo-bin shell`. La prueba consulta el RUC público de SUNAT y revierte los cambios de la base de Odoo al terminar. La API de Haydato registra el consumo de la consulta.
+
+## Validación
+
+Instalación y consulta del RUC público de SUNAT probadas sobre el núcleo oficial de Odoo 18 con PostgreSQL. La prueba específica en una instancia Enterprise con licencia está pendiente.
