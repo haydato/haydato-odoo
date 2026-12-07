@@ -6,19 +6,19 @@ El módulo agrega una pestaña **Haydato** a los contactos. Consulta el RUC de l
 
 ## Versiones
 
-| Odoo Enterprise | Rama | Validación disponible |
-| --- | --- | --- |
-| 16 | [16.0](https://github.com/haydato/haydato-odoo/tree/16.0) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
-| 17 | [17.0](https://github.com/haydato/haydato-odoo/tree/17.0) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
-| 18 | [18.0](https://github.com/haydato/haydato-odoo/tree/18.0) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
-| 19 | [19.0](https://github.com/haydato/haydato-odoo/tree/19.0) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
-| 20 | [20.0](https://github.com/haydato/haydato-odoo/tree/20.0) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
+| Odoo Enterprise | Rama | ZIP instalable | Validación disponible |
+| --- | --- | --- | --- |
+| 16 | [16.0](https://github.com/haydato/haydato-odoo/tree/16.0) | [Descargar ZIP](https://github.com/haydato/haydato-odoo/releases/download/v16.0.0.1.0/haydato-ruc-odoo16-v16.0.0.1.0.zip) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
+| 17 | [17.0](https://github.com/haydato/haydato-odoo/tree/17.0) | [Descargar ZIP](https://github.com/haydato/haydato-odoo/releases/download/v17.0.0.1.0/haydato-ruc-odoo17-v17.0.0.1.0.zip) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
+| 18 | [18.0](https://github.com/haydato/haydato-odoo/tree/18.0) | [Descargar ZIP](https://github.com/haydato/haydato-odoo/releases/download/v18.0.0.1.1/haydato-ruc-odoo18-v18.0.0.1.1.zip) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
+| 19 | [19.0](https://github.com/haydato/haydato-odoo/tree/19.0) | [Descargar ZIP](https://github.com/haydato/haydato-odoo/releases/download/v19.0.0.1.0/haydato-ruc-odoo19-v19.0.0.1.0.zip) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
+| 20 | [20.0](https://github.com/haydato/haydato-odoo/tree/20.0) | [Descargar ZIP](https://github.com/haydato/haydato-odoo/releases/download/v20.0.0.1.0/haydato-ruc-odoo20-v20.0.0.1.0.zip) | Instalación con web_enterprise oficial, consulta real y tres pruebas nativas verificadas. |
 
 Cada rama documenta su instalación y las pruebas nativas. La instalación y la consulta a la API de Haydato con el RUC público de SUNAT se verificaron en bases de prueba de cada serie. Consulta la [política oficial de soporte de Odoo](https://www.odoo.com/documentation/20.0/administration/supported_versions.html) para evaluar las series anteriores.
 
 ## Instalación
 
-1. Selecciona la rama de la misma versión mayor que tu instancia. Si usas Odoo 18, también está disponible el [ZIP probado](https://github.com/haydato/haydato-odoo/releases/tag/v18.0.0.1.1).
+1. Descarga el ZIP de la misma versión mayor que tu instancia y extráelo.
 2. Copia la carpeta `haydato_ruc` a una ruta incluida en `addons_path`. En Odoo.sh, incorpora la carpeta al repositorio de módulos personalizados y usa primero un entorno de pruebas.
 3. Configura `HAYDATO_API_KEY` en el proceso de Odoo. Actualiza la lista de aplicaciones e instala **Haydato RUC**.
 4. Abre un contacto editable con un RUC autorizado y pulsa **Consultar RUC** en la pestaña **Haydato**.
