@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="view_partner_form_inherit">
+        <field name="name">res.partner.view.form.inherit.l10n.pe.vat</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <header>
+					<button string="Consultar RUC/DNI" type="object" name="update_document" groups="base.group_user" context="{'force_update':True}" invisible="type != 'contact'"/>
+				</header>
+            </sheet>
+            <xpath expr="//div[@name='button_box']" position="after">
+				<widget name="web_ribbon" title="Habido"
+						invisible="not is_company or condition != 'HABIDO' or not active"/>
+				<widget name="web_ribbon" title="No Habido"
+						bg_color="bg-danger"
+						invisible="not is_company or condition == 'HABIDO' or not condition or not active" />
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="before">
+                <field name="condition" invisible="1" />
+            </xpath>
+            <xpath expr="//span[@name='address_name']/following-sibling::div[hasclass('o_address_format')]" position="replace">
+                <div class="o_address_format">
+                    <field name="street" placeholder="Calle..." class="o_address_street" readonly="type == 'contact' and parent_id"/>
+                    <field name="street2" placeholder="Calle 2..." class="o_address_street" readonly="type == 'contact' and parent_id"/>
+                    <field name="city" invisible="1"/>
+                    <div class="o_address_street d-flex align-items-center gap-2">
+                        <label for="state_id" string="Dpto." class="mb-0 text-muted"/>
+                        <field name="state_id" placeholder="Departamento / región" nolabel="1" class="oe_inline"
+                               domain="[('country_id', '=', country_id)]"
+                               options="{'no_open': True, 'no_quick_create': True}"
+                               readonly="type == 'contact' and parent_id"
+                               context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                    </div>
+                    <div class="o_address_street d-flex align-items-center gap-2">
+                        <label for="city_id" string="Prov." class="mb-0 text-muted"/>
+                        <field name="city_id" placeholder="Provincia" nolabel="1" class="oe_inline"
+                               domain="[('country_id', '=', country_id), ('state_id', '=', state_id)]"
+                               readonly="type == 'contact' and parent_id"
+                               context="{'default_country_id': country_id, 'default_state_id': state_id, 'default_zipcode': zip}"/>
+                    </div>
+                    <div class="o_address_street d-flex align-items-center gap-2">
+                        <label for="l10n_pe_district" string="Distrito" class="mb-0 text-muted"/>
+                        <field name="l10n_pe_district" placeholder="Distrito" nolabel="1" class="oe_inline"
+                               domain="[('city_id', '=', city_id)]"
+                               readonly="type == 'contact' and parent_id"/>
+                    </div>
+                    <div class="o_address_street d-flex align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="l10n_pe_ubigeo" string="Ubigeo" class="mb-0 text-muted"/>
+                            <field name="l10n_pe_ubigeo" nolabel="1" class="oe_inline" readonly="1"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="zip" string="Cód. postal" class="mb-0 text-muted"/>
+                            <field name="zip" string="Código postal" placeholder="Código postal" nolabel="1"
+                                   class="oe_inline" readonly="type == 'contact' and parent_id"/>
+                        </div>
+                    </div>
+                    <field name="l10n_pe_postal_code_id" invisible="1"/>
+                    <div name="partner_address_country" class="d-flex justify-content-between">
+                        <field name="country_id" placeholder="País" class="o_address_country"
+                               options='{"no_open": True, "no_create": True}'
+                               readonly="type == 'contact' and parent_id"/>
+                    </div>
+                </div>
+            </xpath>
+            <!-- <xpath expr="//field[@name='has_perception_payments']" position="after">
+                <field name="allow_duplicate"/>
+            </xpath> -->
+            <xpath expr="//group/group" position="inside">
+                <field name="is_retention_agent"  invisible="1" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Datos SUNAT · Haydato" name="datos_sunat" groups="base.group_user">
+                    <div class="mb-3">
+                        <button name="action_haydato_padrones" type="object" string="Consultar padrones en Haydato"
+                                class="btn-secondary" confirm="Se consultarán cuatro padrones por separado y cada petición puede consumir créditos. ¿Continuar?"/>
+                        <p class="text-muted">API oficial de Haydato · AM CODE DESARROLLOS DIGITALES E.I.R.L.</p>
+                    </div>
+                    <group string="Información SUNAT">
+                        <group>
+                            <field name="good_taxpayer" />
+                            <field name="good_taxpayer_start_date" />
+                            <field name="withholding_agent" />
+                            <field name="retention_agent_start_date" />
+                            <field name="perception_agent" />
+                            <field name="perception_agent_start_date" />
+                            <field name="show_tabs" /><field name="haydato_documento_consultado"/><field name="haydato_padrones_ruc"/>
+                        </group>
+                        <group>
+                            <field name="type_person" invisible="1"/>
+                            <field name="paternal_surname" invisible="1"/>
+                            <field name="maternal_surname" invisible="1"/>
+                            <field name="full_name" invisible="1"/>
+                            <field name="ruc_address_condition" invisible="1"/>
+                            <field name="is_validated" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="good_taxpayer" string="Buenos Contribuyentes" invisible="show_tabs == False">
+                            <group string="Información de Buenos Contribuyentes">
+                                <field name="good_taxpayer_success"/>
+                                <field name="good_taxpayer_ruc"/>
+                                <field name="good_taxpayer_business_name"/>
+                                <field name="good_taxpayer_start_date"/>
+                                <field name="good_taxpayer_resolution"/>
+                            </group>
+                        </page>
+                        <page name="retention_agent" string="Agente de Retención" invisible="show_tabs == False">
+                            <group string="Información de Agente de Retención">
+                                <field name="retention_agent_success"/>
+                                <field name="retention_agent_ruc"/>
+                                <field name="retention_agent_business_name"/>
+                                <field name="retention_agent_start_date"/>
+                                <field name="retention_agent_resolution"/>
+                            </group>
+                        </page>
+                        <page name="perception_agent" string="Agente de Percepción" invisible="show_tabs == False">
+                            <group string="Información de Agente de Percepción">
+                                <field name="perception_agent_success"/>
+                                <field name="perception_agent_ruc"/>
+                                <field name="perception_agent_business_name"/>
+                                <field name="perception_agent_start_date"/>
+                                <field name="perception_agent_resolution"/>
+                            </group>
+                        </page>
+                        <page name="exempted_perception" string="Exceptuadas de Percepción IGV" invisible="show_tabs == False">
+                            <group string="Entidades Exceptuadas de la Percepción del IGV">
+                                <field name="exempted_perception_success"/>
+                                <field name="exempted_perception_ruc"/>
+                                <field name="exempted_perception_business_name"/>
+                                <field name="exempted_perception_type"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
