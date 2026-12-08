@@ -1,29 +1,29 @@
-<img src="assets/haydato-icon.svg" width="64" height="64" alt="Logo de Haydato">
+# Haydato RUC y DNI para Odoo Enterprise
 
-# Haydato RUC para Odoo 18.0 Enterprise
+Conector de AM CODE DESARROLLOS DIGITALES E.I.R.L. para consultar documentos peruanos desde Contactos en Odoo. El nombre técnico sigue siendo `haydato_ruc`, por lo que puedes actualizar instalaciones anteriores de ese conector.
 
-Consulta el RUC del contacto desde la pestaña **Haydato** y guarda la razón social, el estado y la condición en campos separados de la ficha. El módulo está dirigido a instalaciones de Odoo Enterprise 18.0 que admitan complementos personalizados.
+## Instalación
 
-1. Copia `haydato_ruc` a una carpeta del `addons_path` de Odoo.
-2. Configura la variable de entorno `HAYDATO_API_KEY` para el proceso de Odoo y reinicia el servicio.
-3. Actualiza la lista de aplicaciones e instala **Haydato RUC**.
-4. En un contacto editable y guardado, coloca un RUC peruano de 11 dígitos en la identificación fiscal. Abre la pestaña **Haydato** y pulsa **Consultar RUC**.
+1. Descarga la versión correspondiente a tu Odoo y coloca la carpeta `haydato_ruc` en `addons_path`.
+2. Define `HAYDATO_API_KEY` en el entorno del proceso de Odoo y reinicia el servicio. La clave nunca se guarda en la ficha.
+3. Actualiza la lista de aplicaciones e instala o actualiza **Haydato RUC y DNI**.
+4. Abre un contacto editable y guardado. Coloca el RUC de 11 dígitos o el DNI de 8 dígitos en Identificación fiscal y pulsa el botón correspondiente en **Haydato**.
 
-El módulo guarda razón social, estado y condición en campos propios. El nombre y la identificación fiscal conservan sus valores. Para Odoo gestionado, el alojamiento debe admitir módulos personalizados y variables de entorno.
+El resultado queda separado de los datos existentes. **Usar nombre consultado** exige confirmación y comprueba que el documento sigue siendo el mismo. El domicilio y ubigeo se muestran si Haydato los devuelve. El código postal es referencial y no se copia automáticamente al contacto.
 
-En una base de prueba con el módulo instalado, se puede ejecutar `tests/odoo_install_probe.py` mediante `odoo-bin shell`. La prueba consulta el RUC público de SUNAT y revierte los cambios de la base de Odoo al terminar. La API de Haydato registra el consumo de la consulta.
+## Alcance y procedencia
 
-## Validación
+El flujo se adaptó del módulo peruano `l10n_pe_vat`, atribuido a HFoc en su manifiesto LGPL-3. El catálogo local conserva el código predeterminado por distrito del cruce del piloto con el [catálogo postal del MTC](https://www.datosabiertos.gob.pe/dataset/mtc-codigo-postal-peru/resource/111b6346-7b29-42ca-a7c7-463fe0de1141). Verifica el código exacto antes de usarlo.
 
-Instalación del módulo junto con web_enterprise oficial y consulta real al RUC público de SUNAT verificadas en Odoo 18 con PostgreSQL. Las tres pruebas nativas pasaron en esa misma base.
+Este complemento utiliza los endpoints RUC y DNI de Haydato. Los padrones, el mantenimiento de ubigeos y los flujos específicos de proveedores del módulo original quedan fuera de esta edición. Es un módulo distinto de `l10n_pe_vat` y no migra sus campos ni su configuración en instalaciones existentes.
 
-## Pruebas nativas en Enterprise
-
-En una base desechable de la misma serie, configura `addons_path` con los addons oficiales de Odoo, el repositorio Enterprise autorizado y este módulo. Ejecuta las pruebas con el servidor HTTP limitado a localhost.
+## Pruebas
 
 ```sh
-odoo-bin -d haydato_qa -i web_enterprise,haydato_ruc --test-tags=/haydato_ruc \
-  --without-demo=all --http-interface=127.0.0.1 --stop-after-init
+python tests/odoo_client_test.py
+odoo-bin -d haydato_qa -i web_enterprise,haydato_ruc --test-enable --test-tags=/haydato_ruc --without-demo=all --http-interface=127.0.0.1 --stop-after-init
 ```
 
-Las pruebas verifican que la consulta actualiza únicamente los campos fiscales de Haydato, que un fallo del proveedor conserva el resultado anterior y que un usuario sin permiso de escritura no llama a la API. Usan respuestas simuladas. Para una consulta real, ejecuta también `tests/odoo_install_probe.py` en esa base.
+Las pruebas usan respuestas simuladas y no consumen créditos. El repositorio incluye un sondeo real opcional para un entorno autorizado en `tests/odoo_install_probe.py`.
+
+[Haydato](https://haydato.com/) · [Documentación API](https://haydato.com/documentacion) · [Guía de Odoo](https://haydato.com/integraciones/odoo)

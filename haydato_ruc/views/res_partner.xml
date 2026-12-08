@@ -6,14 +6,33 @@
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="Haydato" name="haydato_ruc">
+                <page string="Haydato" name="haydato_ruc" groups="base.group_user">
+                    <div class="mb-3">
+                        <p class="text-muted">Consulta el número guardado en Identificación fiscal. Cada consulta utiliza los créditos de tu plan.</p>
+                        <button name="action_haydato_lookup_ruc" type="object" string="Consultar RUC" class="btn-primary me-2"/>
+                        <button name="action_haydato_lookup_dni" type="object" string="Consultar DNI" class="btn-secondary me-2"/>
+                        <button name="action_haydato_apply_name" type="object" string="Usar nombre consultado" class="btn-secondary"
+                                confirm="Se reemplazará el nombre del contacto por el resultado de Haydato. ¿Continuar?"/>
+                    </div>
                     <group>
-                        <p class="text-muted">Usa el RUC del campo de identificación fiscal del contacto.</p>
-                        <button name="action_haydato_lookup_ruc" type="object" string="Consultar RUC" class="btn-primary"/>
-                        <field name="haydato_razon_social"/>
-                        <field name="haydato_estado"/>
-                        <field name="haydato_condicion"/>
+                        <group string="Identificación">
+                            <field name="haydato_documento"/>
+                            <field name="haydato_nombre_completo"/>
+                            <field name="haydato_razon_social"/>
+                            <field name="haydato_estado"/>
+                            <field name="haydato_condicion"/>
+                        </group>
+                        <group string="Ubicación fiscal">
+                            <field name="haydato_domicilio"/>
+                            <field name="haydato_ubigeo"/>
+                            <field name="haydato_codigo_postal"/>
+                            <div colspan="2" class="text-muted">Verifica el código postal para la dirección exacta antes de usarlo.</div>
+                        </group>
                     </group>
+                    <p class="text-muted">
+                        <a href="https://haydato.com/integraciones/odoo" target="_blank" rel="noopener noreferrer">Haydato</a>
+                        · AM CODE DESARROLLOS DIGITALES E.I.R.L.
+                    </p>
                 </page>
             </xpath>
         </field>
