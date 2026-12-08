@@ -41,6 +41,28 @@ class TestHaydatoPartnerLookup(TransactionCase):
                 self.partner.action_haydato_lookup_ruc()
         self.assertEqual(self.partner.haydato_razon_social, "Resultado previo")
 
+    def test_ruc_stores_location_without_changing_address(self):
+        result = {"razon_social": "Empresa ficticia", "direccion": "Calle de prueba", "ubigeo": "010101"}
+        with patch.object(res_partner, "lookup_ruc", return_value=result):
+            self.partner.action_haydato_lookup_ruc()
+        self.assertEqual(self.partner.haydato_domicilio, "Calle de prueba")
+        self.assertEqual(self.partner.haydato_ubigeo, "010101")
+        self.assertEqual(self.partner.haydato_codigo_postal, "01000")
+        self.assertFalse(self.partner.street)
+        self.assertFalse(self.partner.zip)
+
+    def test_dni_requires_explicit_apply_and_rejects_stale_document(self):
+        self.partner.write({"vat": "00001234", "haydato_razon_social": "Resultado anterior"})
+        with patch.object(res_partner, "lookup_dni", return_value={"nombre_completo": "Persona ficticia"}):
+            self.partner.action_haydato_lookup_dni()
+        self.assertFalse(self.partner.haydato_razon_social)
+        self.assertEqual(self.partner.name, "Contacto de prueba")
+        self.partner.action_haydato_apply_name()
+        self.assertEqual(self.partner.name, "Persona ficticia")
+        self.partner.vat = "00005678"
+        with self.assertRaises(UserError):
+            self.partner.action_haydato_apply_name()
+
     def test_write_access_is_verified_before_querying_haydato(self):
         with patch.object(res_partner, "lookup_ruc") as lookup:
             with self.assertRaises(AccessError):
