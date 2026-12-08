@@ -18,7 +18,15 @@ La rama main refleja Odoo 18. Usa la rama o el ZIP de la misma serie que tu inst
 
 Si ya usas `l10n_pe_vat`, instala la edición de Localización Perú correspondiente a tu Odoo. Conserva ese nombre técnico, el catálogo postal y los campos originales. El conector `haydato_ruc` de la tabla anterior es una edición independiente.
 
-[Descargar Localización Perú para Odoo 18 Enterprise](https://github.com/haydato/haydato-odoo/releases/tag/l10n-pe-vat-v18.0.2.0.0) · [Guía de actualización](l10n_pe_vat/README.md)
+| Odoo Enterprise | ZIP de Localización Perú |
+| --- | --- |
+| 16 | [Descargar](https://github.com/haydato/haydato-odoo/releases/download/l10n-pe-vat-v16.0.2.0.0/haydato-localizacion-peru-odoo16-l10n-pe-vat-v16.0.2.0.0.zip) |
+| 17 | [Descargar](https://github.com/haydato/haydato-odoo/releases/download/l10n-pe-vat-v17.0.2.0.0/haydato-localizacion-peru-odoo17-l10n-pe-vat-v17.0.2.0.0.zip) |
+| 18 | [Descargar](https://github.com/haydato/haydato-odoo/releases/download/l10n-pe-vat-v18.0.2.0.0/haydato-localizacion-peru-odoo18-l10n-pe-vat-v18.0.2.0.0.zip) |
+| 19 | [Descargar](https://github.com/haydato/haydato-odoo/releases/download/l10n-pe-vat-v19.0.2.0.1/haydato-localizacion-peru-odoo19-l10n-pe-vat-v19.0.2.0.1.zip) |
+| 20 | [Descargar](https://github.com/haydato/haydato-odoo/releases/download/l10n-pe-vat-v20.0.2.0.0/haydato-localizacion-peru-odoo20-l10n-pe-vat-v20.0.2.0.0.zip) |
+
+[Guía de actualización](l10n_pe_vat/README.md) · [Descargas en Haydato](https://haydato.com/integraciones/odoo-localizacion-peru)
 
 ## Instalación
 
