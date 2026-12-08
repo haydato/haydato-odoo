@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_peru_postal_code_user,peru.postal.code.user,res.partner.pe.postal.code,base.group_user,r,
