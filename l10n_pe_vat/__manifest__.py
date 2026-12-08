@@ -8,7 +8,7 @@ datos de contactos mediante la API de Haydato.
     'author': 'AM CODE DESARROLLOS DIGITALES E.I.R.L.',
     'website': 'https://haydato.com/',
     'category': 'Localization/Peruvian',
-    'version': '19.0.2.0.0',
+    'version': '19.0.2.0.1',
     'license': 'LGPL-3',
     'depends': [
         'contacts',

@@ -15,10 +15,7 @@ class PeruPostalCode(models.Model):
     source_frequency = fields.Integer(string='Frecuencia en el catálogo MTC')
     is_default = fields.Boolean(string='Código predeterminado', index=True)
 
-    _sql_constraints = [
-        (
-            'district_zipcode_unique',
-            'unique(district_code, zipcode)',
-            'El código postal ya está registrado para este distrito.',
-        ),
-    ]
+    _district_zipcode_unique = models.Constraint(
+        'UNIQUE(district_code, zipcode)',
+        'El código postal ya está registrado para este distrito.',
+    )
