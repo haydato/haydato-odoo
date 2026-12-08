@@ -14,6 +14,12 @@ Conector de AM CODE DESARROLLOS DIGITALES E.I.R.L. para consultar documentos per
 
 La rama main refleja Odoo 18. Usa la rama o el ZIP de la misma serie que tu instancia.
 
+## Haydato Localización Perú
+
+Si ya usas `l10n_pe_vat`, instala la edición de Localización Perú correspondiente a tu Odoo. Conserva ese nombre técnico, el catálogo postal y los campos originales. El conector `haydato_ruc` de la tabla anterior es una edición independiente.
+
+[Descargar Localización Perú para Odoo 18 Enterprise](https://github.com/haydato/haydato-odoo/releases/tag/l10n-pe-vat-v18.0.2.0.0) · [Guía de actualización](l10n_pe_vat/README.md)
+
 ## Instalación
 
 1. Descarga la versión correspondiente a tu Odoo y coloca la carpeta `haydato_ruc` en `addons_path`.
