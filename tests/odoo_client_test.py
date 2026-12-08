@@ -21,7 +21,7 @@ class HaydatoClientTest(unittest.TestCase):
         request = opener.return_value.open.call_args.args[0]
         self.assertEqual(request.full_url, "https://haydato.com/api/ruc/20000000000")
         self.assertEqual(request.get_header("X-api-key"), "mock-key")
-        self.assertTrue(request.get_header("User-agent").startswith("Haydato-Odoo/18.0"))
+        self.assertTrue(request.get_header("User-agent").startswith("Haydato-Odoo/19.0"))
 
     @patch.object(client, "build_opener")
     def test_rejects_mismatched_ruc_and_http_errors(self, opener):
@@ -38,6 +38,27 @@ class HaydatoClientTest(unittest.TestCase):
             with self.assertRaises(client.HaydatoError):
                 client.lookup_ruc(ruc, key)
         opener.assert_not_called()
+
+    @patch.object(client, "build_opener")
+    def test_dni_uses_its_endpoint_and_ignores_mismatched_data(self, opener):
+        data = {"dni": "00001234", "nombre_completo": "Persona ficticia"}
+        responder = opener.return_value.open
+        responder.return_value = io.BytesIO(json.dumps({"success": True, "data": data}).encode())
+        self.assertEqual(client.lookup_dni("00001234", "fixture"), data)
+        self.assertEqual(responder.call_args.args[0].full_url, "https://haydato.com/api/dni/00001234")
+        responder.return_value = io.BytesIO(b'{"success":true,"data":{"dni":"00001235","nombre_completo":"Otro"}}')
+        with self.assertRaisesRegex(client.HaydatoError, "verificar"):
+            client.lookup_dni("00001234", "fixture")
+
+    @patch.object(client, "build_opener")
+    def test_dni_rejects_missing_name_and_oversized_body(self, opener):
+        responder = opener.return_value.open
+        responder.return_value = io.BytesIO(b'{"success":true,"data":{"dni":"00001234"}}')
+        with self.assertRaisesRegex(client.HaydatoError, "nombre completo"):
+            client.lookup_dni("00001234", "fixture")
+        responder.return_value = io.BytesIO(b" " * 65537)
+        with self.assertRaisesRegex(client.HaydatoError, "tamaño permitido"):
+            client.lookup_dni("00001234", "fixture")
 
 
 if __name__ == "__main__":

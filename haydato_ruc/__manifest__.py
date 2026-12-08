@@ -1,8 +1,9 @@
 {
-    "name": "Haydato RUC",
-    "version": "19.0.0.1.0",
-    "summary": "Consulta datos fiscales de RUC desde Contactos",
-    "author": "Haydato",
+    "name": "Haydato RUC y DNI",
+    "version": "19.0.0.2.0",
+    "summary": "Consulta RUC y DNI desde Contactos con Haydato",
+    "author": "AM CODE DESARROLLOS DIGITALES E.I.R.L.",
+    "website": "https://haydato.com/",
     "license": "LGPL-3",
     "depends": ["contacts"],
     "data": ["views/res_partner.xml"],
